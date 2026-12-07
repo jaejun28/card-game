@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>장미의 유령 — 카드 전투</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;700;900&family=Pirata+One&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="ambient ambient-left"></div>
+    <div class="ambient ambient-right"></div>
+
+    <main class="game-shell">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark">♜</div>
+          <div>
+            <p>PHANTOM TRIAL</p>
+            <h1>장미의 유령</h1>
+          </div>
+        </div>
+        <div class="round-badge">
+          <span id="roundLabel">TURN 1</span>
+          <strong id="turnLabel">내 차례</strong>
+        </div>
+      </header>
+
+      <section class="battlefield" aria-label="카드 전투 화면">
+        <article class="fighter player">
+          <div class="fighter-heading">
+            <span class="team blue">PLAYER</span>
+            <span id="playerName" class="summoner-name">검의 악령</span>
+          </div>
+          <div class="portrait-frame">
+            <div class="portrait portrait-player">
+                <div class="portrait-silhouette sword"></div>
+                <span class="level">ROSE KNIGHT</span>
+            </div>
+          </div>
+          <div class="resource">
+            <div class="resource-title"><span>체력</span><strong id="playerHpText">120 / 120</strong></div>
+            <div class="bar"><div id="playerHp" class="fill health"></div></div>
+          </div>
+          <div class="block-counter">방어 <strong id="playerBlock">0</strong></div>
+        </article>
+
+        <div class="versus">
+          <span class="cross-sword">⚔</span>
+          <strong>VS</strong>
+          <div id="message" class="battle-message">전투 시작!</div>
+        </div>
+
+        <article class="fighter enemy">
+          <div class="fighter-heading">
+            <span id="enemyName" class="summoner-name">DIANNA</span>
+            <span class="team red">ENEMY</span>
+          </div>
+          <div class="portrait-frame">
+            <div class="portrait portrait-enemy">
+              <div class="portrait-silhouette moon"></div>
+              <span class="level">FANG GUARD</span>
+            </div>
+          </div>
+          <div class="resource">
+            <div class="resource-title"><span>체력</span><strong id="enemyHpText">120 / 120</strong></div>
+            <div class="bar"><div id="enemyHp" class="fill health enemy-health"></div></div>
+          </div>
+          <div class="enemy-intent">
+            <span id="intentIcon">◆</span>
+            <span id="intentText">공격 12</span>
+          </div>
+        </article>
+      </section>
+
+      <section class="control-panel">
+        <div class="deck-status">
+          <div><span>DRAW</span><strong id="drawCount">0</strong></div>
+          <div><span>DISC</span><strong id="discardCount">0</strong></div>
+        </div>
+        <div id="hand" class="hand" aria-label="손에 든 카드"></div>
+        <div class="turn-controls">
+          <div class="energy"><span>ENERGY</span><strong id="energyText">3 / 3</strong></div>
+          <button id="endTurnButton" class="end-turn-button">턴 종료</button>
+        </div>
+        <button id="resetButton" class="reset-button" hidden>다시 대전</button>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
